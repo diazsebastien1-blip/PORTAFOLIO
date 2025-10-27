@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Estilo CNN - Noticias</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos personalizados -->
+  <style>
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: #fff;
+      color: #000;
+    }
+
+    /* Header superior negro */
+    header {
+      background-color: #000;
+      color: #ccc;
+      font-size: 0.85rem;
+      padding: 0.3rem 1rem;
+    }
+
+    /* Banner azul simulando publicidad */
+    .banner {
+      background-color: #004c97;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 0;
+      font-weight: 600;
+      font-size: 1.4rem;
+    }
+
+    /* Navbar principal */
+    .navbar {
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+      font-weight: 500;
+    }
+    .navbar-nav .nav-link {
+      color: #000 !important;
+      font-size: 0.95rem;
+      margin: 0 0.4rem;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #c00 !important;
+    }
+    .navbar-brand {
+      color: #c00 !important;
+      font-weight: 800;
+      font-size: 1.6rem;
+      letter-spacing: -1px;
+    }
+
+    /* Franja de noticia urgente */
+    .breaking-news {
+      background-color: #a60000;
+      color: #fff;
+      padding: 0.7rem 1rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .breaking-news small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    /* Contenido principal */
+    .main-content {
+      margin-top: 2rem;
+    }
+
+    .article-main h1 {
+      font-weight: 800;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .article-meta {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+
+    .article-main img {
+      width: 100%;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .article-summary {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag-list {
+      font-size: 0.85rem;
+      color: #a60000;
+    }
+
+    /* Columna lateral de noticias */
+    .side-article {
+      margin-bottom: 2rem;
+    }
+    .side-article h5 {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .side-article img {
+      width: 100%;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      background-color: #000;
+      color: #ccc;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+      .article-main h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER NEGRO -->
+  <header>
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <span>🔒 Login - EBC CAS</span>
+      <span>Últimas noticias de Estados Unidos, Latinoamérica y el mundo | CNN Estilo Proyecto</span>
+    </div>
+  </header>
+
+  <!-- BANNER PUBLICITARIO -->
+  <div class="banner">
+    Empieza a construir tu propio negocio
+  </div>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="navbar navbar-expand-lg bg-white sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">CNN</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto text-center">
+          <li class="nav-item"><a class="nav-link" href="#">EE.UU.</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Mundo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">México</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Colombia</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Argentina</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">LatAm</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">España</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Deportes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Entretenimiento</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Clima</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Más</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Tecnología</a></li>
+              <li><a class="dropdown-item" href="#">Economía</a></li>
+              <li><a class="dropdown-item" href="#">Opinión</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Buscar..." aria-label="Search">
+          <button class="btn btn-outline-danger" type="submit">🔍</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ALERTA ROJA -->
+  <div class="breaking-news">
+    COMIENZA EL DÍA BIEN INFORMADO
+    <small>Hubo acuerdo en Medio Oriente, pero ¿habrá paz? Las lluvias devastan a México.</small>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="container main-content">
+    <div class="row">
+      <!-- ARTÍCULO PRINCIPAL -->
+      <div class="col-lg-7 article-main">
+        <div class="article-meta">
+          <span>Internacional | Actualizado hace 3 horas</span>
+        </div>
+
+        <h1>El triunfo de un líder en Gaza podría cambiar su presidencia, pero probablemente no lo haga</h1>
+
+        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80" alt="Noticia principal">
+
+        <p class="article-summary">
+          Tras los últimos acuerdos diplomáticos en la región de Gaza, el panorama político internacional podría
+          experimentar cambios significativos. Sin embargo, expertos consideran que los resultados reales dependerán
+          de la implementación efectiva de las medidas acordadas.
+        </p>
+
+        <p>
+          En conferencia de prensa, el presidente destacó la importancia de la cooperación regional, aunque
+          reconoció que los retos siguen siendo grandes. “Este acuerdo es un paso hacia adelante, pero no el final
+          del camino”, afirmó. Analistas internacionales coinciden en que la estabilidad dependerá de la respuesta
+          de los gobiernos involucrados y del seguimiento internacional.
+        </p>
+
+        <div class="tag-list">
+          <span>#Gaza</span> · <span>#Política</span> · <span>#Internacional</span>
+        </div>
+      </div>
+
+      <!-- COLUMNA DERECHA -->
+      <div class="col-lg-5">
+        <div class="side-article">
+          <img src="https://images.unsplash.com/photo-1533743983669-94fa5c4338ec?auto=format&fit=crop&w=800&q=80" alt="Noticia 1">
+          <h5>Mandatario llama “admirable” a su homóloga italiana tras la cumbre internacional</h5>
+          <p class="text-muted">Durante su discurso, destacó los esfuerzos de cooperación bilateral en materia de
+            economía y migración.</p>
+        </div>
+
+        <div class="side-article">
+          <img src="https://images.unsplash.com/photo-1551817958-20204d6ab5c3?auto=format&fit=crop&w=800&q=80" alt="Noticia 2">
+          <h5>SpaceX lanza con éxito el undécimo vuelo de prueba del megacohete Starship</h5>
+          <p class="text-muted">El cohete alcanzó nuevos hitos en su prueba orbital, acercando a la empresa a su meta
+            de vuelos comerciales a Marte.</p>
+        </div>
+
+        <div class="side-article">
+          <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80" alt="Economía">
+          <h5>La inflación global muestra señales de estabilización según expertos</h5>
+          <p class="text-muted">Los mercados internacionales reaccionan con optimismo tras la publicación de los
+            últimos indicadores económicos.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Proyecto Educativo estilo CNN — Todos los derechos reservados | Sitio académico sin fines comerciales
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

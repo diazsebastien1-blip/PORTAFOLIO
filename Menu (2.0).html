@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍷 Restaurante Bambino</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #D7CCC8; /* café claro tipo latte */
+      color: #3E2723; /* texto marrón oscuro */
+    }
+    .navbar {
+      background-color: #5D4037 !important; /* café oscuro */
+    }
+    .btn-cafe {
+      background-color: #6D4C41;
+      color: #fff;
+    }
+    .btn-cafe:hover {
+      background-color: #4E342E;
+      color: #fff;
+    }
+    footer {
+      background-color: #3E2723;
+    }
+    .card {
+      background-color: #EFEBE9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand fw-bold fs-4" href="#">🍷 Bambino</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menú</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pedido">Pedido</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CARRUSEL -->
+  <div class="container-fluid my-4 px-3 px-md-5">
+    <div id="carouselBambino" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner rounded shadow">
+        <div class="carousel-item active"><img src="QUESOS.jpeg" class="d-block w-100" alt="Quesos"></div>
+        <div class="carousel-item"><img src="EMPANADAS.jpeg" class="d-block w-100" alt="Empanadas"></div>
+        <div class="carousel-item"><img src="pastel.jpeg" class="d-block w-100" alt="Pastel"></div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselBambino" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselBambino" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ALERTA DE BIENVENIDA -->
+  <div class="container text-center">
+    <div class="alert alert-warning fw-bold my-4 shadow-sm">¡Bienvenido a nuestro restaurante, disfruta de nuestros sabores únicos!</div>
+  </div>
+
+  <!-- MENÚ -->
+  <div class="container-lg my-5 p-4 bg-white rounded shadow-sm" id="menu">
+    <h2 class="text-center text-brown mb-4 fw-bold">Nuestro Menú</h2>
+
+    <ul class="nav nav-tabs justify-content-center flex-wrap" id="menuTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="entradas-tab" data-bs-toggle="tab" data-bs-target="#entradas" type="button" role="tab">Entradas</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="postres-tab" data-bs-toggle="tab" data-bs-target="#postres" type="button" role="tab">Postres</button>
+      </li>
+    </ul>
+
+    <div class="tab-content mt-4" id="menuTabsContent">
+      <!-- ENTRADAS -->
+      <div class="tab-pane fade show active" id="entradas" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+              <img src="QUESOS.jpeg" class="card-img-top" alt="Tabla de quesos">
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold text-brown">Tabla de quesos</h5>
+                <p class="text-muted">$270</p>
+                <button class="btn btn-cafe btn-sm" data-bs-toggle="modal" data-bs-target="#modalOrden">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+              <img src="EMPANADAS.jpeg" class="card-img-top" alt="Empanadas">
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold text-brown">Empanadas</h5>
+                <p class="text-muted">$85</p>
+                <button class="btn btn-cafe btn-sm" data-bs-toggle="modal" data-bs-target="#modalOrden">Ordenar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POSTRES -->
+      <div class="tab-pane fade" id="postres" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+              <img src="pastel.jpeg" class="card-img-top" alt="Pastel de chocolate">
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold text-brown">Pastel de chocolate</h5>
+                <p class="text-muted">$120</p>
+                <button class="btn btn-cafe btn-sm" data-bs-toggle="modal" data-bs-target="#modalOrden">Ordenar</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+              <img src="descarga (1).jpeg" class="card-img-top" alt="Pie de limón">
+              <div class="card-body text-center">
+                <h5 class="card-title fw-bold text-brown">Pie de limón</h5>
+                <p class="text-muted">$90</p>
+                <button class="btn btn-cafe btn-sm" data-bs-toggle="modal" data-bs-target="#modalOrden">Ordenar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMULARIO DE PEDIDO -->
+  <div class="container-md my-5 p-4 bg-white border rounded shadow-sm" id="pedido">
+    <h2 class="text-center text-brown mb-4 fw-bold">Realiza tu Pedido</h2>
+    <form class="p-4 rounded shadow-sm">
+      <div class="mb-3">
+        <label for="nombreCliente" class="form-label fw-bold">Nombre del cliente:</label>
+        <input type="text" class="form-control" id="nombreCliente" placeholder="Ingresa tu nombre" required>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-4 mb-3">
+          <label for="comidaPrincipal" class="form-label fw-bold">Comida principal:</label>
+          <select class="form-select" id="comidaPrincipal">
+            <option selected>Selecciona una opción</option>
+            <option>Pasta al pesto</option>
+            <option>Filete de res</option>
+            <option>Pollo a la parrilla</option>
+            <option>Pizza margarita</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3">
+          <label for="entrada" class="form-label fw-bold">Entrada:</label>
+          <select class="form-select" id="entrada">
+            <option selected>Selecciona una opción</option>
+            <option>Tabla de quesos</option>
+            <option>Empanadas</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-4 mb-3">
+          <label for="postre" class="form-label fw-bold">Postre:</label>
+          <select class="form-select" id="postre">
+            <option selected>Selecciona una opción</option>
+            <option>Pastel de chocolate</option>
+            <option>Pie de limón</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Complementos adicionales:</label><br>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="bebida1" value="Refresco">
+          <label class="form-check-label" for="bebida1">Refresco</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="bebida2" value="Vino tinto">
+          <label class="form-check-label" for="bebida2">Vino tinto</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="bebida3" value="Pan extra">
+          <label class="form-check-label" for="bebida3">Pan extra</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="bebida4" value="Postre adicional">
+          <label class="form-check-label" for="bebida4">Postre adicional</label>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="instrucciones" class="form-label fw-bold">Instrucciones específicas:</label>
+        <textarea class="form-control" id="instrucciones" rows="3" placeholder="Ejemplo: sin sal, extra queso, entrega rápida..."></textarea>
+      </div>
+
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-cafe px-4 fw-bold">Enviar pedido</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="modalOrden" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header bg-cafe text-white">
+          <h5 class="modal-title">Confirmar orden</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          ¿Desea confirmar su orden?
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-cafe">Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="container-sm my-5 p-4 bg-white rounded shadow-sm" id="faq">
+    <h2 class="text-brown mb-4 fw-bold">Preguntas Frecuentes</h2>
+    <div class="accordion" id="accordionFAQ">
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq1">
+          <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta1">
+            ¿Tienen servicio a domicilio?
+          </button>
+        </h2>
+        <div id="respuesta1" class="accordion-collapse collapse show" data-bs-parent="#accordionFAQ">
+          <div class="accordion-body">
+            Sí, contamos con servicio a domicilio dentro de un radio de 5 km.
+          </div>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="faq2">
+          <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#respuesta2">
+            ¿Aceptan pagos con tarjeta?
+          </button>
+        </h2>
+        <div id="respuesta2" class="accordion-collapse collapse" data-bs-parent="#accordionFAQ">
+          <div class="accordion-body">
+            Aceptamos todas las tarjetas de débito y crédito, además de pagos con transferencia.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="container text-center my-5" id="contacto">
+    <h2 class="text-brown mb-3 fw-bold">Contacto</h2>
+    <p>📍 Dirección: Calle Principal #123, Toluca</p>
+    <p>📞 Teléfono: 722-123-4567</p>
+    <button class="btn btn-outline-dark" type="button" data-bs-toggle="collapse" data-bs-target="#infoExtra">
+      Más información
+    </button>
+    <div class="collapse mt-3" id="infoExtra">
+      <div class="card card-body bg-light">
+        <p class="mb-0 fw-bold">Horarios:</p>
+        <small>Lunes a Viernes: 12:00 - 22:00 hrs <br>
+        Sábados y Domingos: 13:00 - 23:00 hrs</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="text-white text-center py-3 mt-4">
+    © 2025 Restaurante Bambino
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
